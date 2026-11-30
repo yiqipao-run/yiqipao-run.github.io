@@ -6,7 +6,7 @@ const supplementalItems = [
     date: "2026-11-25",
     summary: "从跑步新手到有比赛目标的跑友，冬季训练营常见问题解答。",
     url: "https://mp.weixin.qq.com/s/JmWzIz8nItHfvvqD30R6pg",
-    image: "",
+    image: "https://mmbiz.qpic.cn/mmbiz_jpg/5NBvdAibibnFSd6icOIWCLOCXicOz4Sy5dyqw2ovEpNYuNiaZQYUVFrFyxqMObYkfaGibia8yqmQU89jwcxz3gwry1Sn3UllEKsO5yGNqUn3mAEnxo/0?wx_fmt=jpeg",
     readCount: 0,
     likeCount: 0,
   },
