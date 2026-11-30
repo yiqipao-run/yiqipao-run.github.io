@@ -1,6 +1,26 @@
 const importedItems = Array.isArray(window.YIQIPAO_ARTICLES) ? window.YIQIPAO_ARTICLES : [];
 const supplementalItems = [
   {
+    title: "【训练营】跑步，从第一步开始",
+    category: "训练营",
+    date: "2026-11-25",
+    summary: "从跑步新手到有比赛目标的跑友，冬季训练营常见问题解答。",
+    url: "https://mp.weixin.qq.com/s/JmWzIz8nItHfvvqD30R6pg",
+    image: "",
+    readCount: 0,
+    likeCount: 0,
+  },
+  {
+    title: "周报：11.16-11.22",
+    category: "一起跑周报",
+    date: "2026-11-24",
+    summary: "冬季训练营报名、跑友比赛 PB 和上海马拉松一起跑补给点。",
+    url: "https://mp.weixin.qq.com/s/TZEoOQ6ZeUXl8MasfHg0hA",
+    image: "",
+    readCount: 0,
+    likeCount: 0,
+  },
+  {
     title: "【对话】熊大：破过三，才知道最爱还是山野",
     category: "人物",
     date: "2026-11-21",
