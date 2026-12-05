@@ -53,3 +53,10 @@ body{background:#f6f7f8}
 .contact{margin-bottom:0;border:0;border-radius:0;background:#fff7d9;box-shadow:0 0 0 100vmax #fff7d9;clip-path:inset(0 -100vmax);backdrop-filter:none;-webkit-backdrop-filter:none}
 footer{width:100%;max-width:none;margin:0;padding:38px 24px;border:0;border-radius:0;background:#fffdf8;backdrop-filter:none;-webkit-backdrop-filter:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+.language-switch{display:flex;flex-shrink:0;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.48)}
+.language-switch button{border:0;border-radius:10px;padding:7px 9px;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.language-switch button[aria-pressed="true"]{background:#fff;color:#a74e45}
+#main-nav,.menu-button{margin-left:auto}
+@media(max-width:650px){.site-header{gap:8px;padding-inline:10px}.brand{min-width:0}.brand img{max-width:100%}.menu-button{min-width:auto;padding-inline:9px}.language-switch button{padding-inline:7px}}
+.text-link [data-en]{color:inherit}

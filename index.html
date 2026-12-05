@@ -5,67 +5,71 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="一起跑跑步俱乐部：周报、年度接力赛、人物与训练营档案。" />
     <title>一起跑｜健康 · 快乐 · 分享</title>
-    <link rel="stylesheet" href="styles.css?v=20261105-alternating" />
+    <link rel="stylesheet" href="styles.css?v=20261205-language" />
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
+    <a class="skip-link" href="#main" data-en="Skip to main content">跳到主要内容</a>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="一起跑首页"><img src="assets/logo-no-domain.png" alt="一起跑" /></a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">菜单</button>
-      <nav id="main-nav" aria-label="主导航">
-        <a href="#top">首页</a>
-        <a href="#archive">跑团档案</a>
-        <a href="#relay">年度接力赛</a>
-        <a href="#about">关于一起跑</a>
-        <a href="#contact">联系我们</a>
+      <a class="brand" href="#top" aria-label="一起跑首页" data-en-aria-label="Yiqipao home"><img src="assets/logo-no-domain.png" alt="一起跑" data-en-alt="Yiqipao" /></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" data-en="Menu">菜单</button>
+      <nav id="main-nav" aria-label="主导航" data-en-aria-label="Main navigation">
+        <a href="#top" data-en="Home">首页</a>
+        <a href="#archive" data-en="Archive">跑团档案</a>
+        <a href="#relay" data-en="Annual Relay">年度接力赛</a>
+        <a href="#about" data-en="About Yiqipao">关于一起跑</a>
+        <a href="#contact" data-en="Contact">联系我们</a>
       </nav>
+      <div class="language-switch" role="group" aria-label="语言 / Language">
+        <button type="button" data-language="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+      </div>
     </header>
 
     <main id="main">
       <section class="hero" id="top">
         <div class="hero-copy">
           <p class="eyebrow">SHANGHAI · SINCE 2004</p>
-          <h1 class="hero-wordmark"><img src="assets/logo.png" alt="一起跑" /></h1>
-          <p class="hero-lead">一个在世纪公园以跑汇友的跑步俱乐部。</p>
-          <p class="hero-intro">我们相信健康、快乐与分享。每周相见，风雨无阻，也把一路上的汗水、故事和共同记忆好好留下。</p>
-          <a class="text-link" href="#archive">浏览跑团档案 <span>→</span></a>
+          <h1 class="hero-wordmark"><img src="assets/logo.png" alt="一起跑" data-en-alt="Yiqipao" /></h1>
+          <p class="hero-lead" data-en="A running club that brings people together in Shanghai’s Century Park.">一个在世纪公园以跑汇友的跑步俱乐部。</p>
+          <p class="hero-intro" data-en="We believe in health, happiness and sharing. We meet every week, rain or shine, and share the stories and memories we make along the way.">我们相信健康、快乐与分享。每周相见，风雨无阻，也把一路上的汗水、故事和共同记忆好好留下。</p>
+          <a class="text-link" href="#archive"><span data-en="Browse the archive ">浏览跑团档案 </span><span>→</span></a>
         </div>
         <figure class="hero-photo">
-          <img src="assets/relay.png" alt="一起跑世纪公园接力赛合影" />
-          <figcaption>第16届世纪公园接力赛 · 2026</figcaption>
+          <img src="assets/relay.png" alt="一起跑世纪公园接力赛合影" data-en-alt="Yiqipao runners at the Century Park Relay" />
+          <figcaption data-en="16th Century Park Relay · 2026">第16届世纪公园接力赛 · 2026</figcaption>
         </figure>
       </section>
 
-      <section class="schedule" aria-label="约跑时间">
-        <p class="schedule-title">上海世纪公园</p>
-        <div><span>周五</span><strong>19:00</strong></div>
-        <div class="schedule-sunday"><span>周日</span><strong>冬季 14:00–17:00</strong><em>夏季 15:00–18:00</em></div>
-        <div><span>集合地点</span><strong>世纪公园7号门往东50米公交站台</strong></div>
-        <p class="weather-note">风雨无阻 · 雷暴取消</p>
+      <section class="schedule" aria-label="约跑时间" data-en-aria-label="Group run schedule">
+        <p class="schedule-title" data-en="Century Park, Shanghai">上海世纪公园</p>
+        <div><span data-en="Friday">周五</span><strong>19:00</strong></div>
+        <div class="schedule-sunday"><span data-en="Sunday">周日</span><strong data-en="Winter 14:00–17:00">冬季 14:00–17:00</strong><em data-en="Summer 15:00–18:00">夏季 15:00–18:00</em></div>
+        <div><span data-en="Meeting point">集合地点</span><strong data-en="Bus stop 50 m east of Century Park Gate 7">世纪公园7号门往东50米公交站台</strong></div>
+        <p class="weather-note" data-en="Rain or shine · Cancelled during thunderstorms">风雨无阻 · 雷暴取消</p>
       </section>
 
       <section class="archive" id="archive">
         <header class="archive-heading">
           <p class="eyebrow">RUNNING ARCHIVE</p>
-          <h2>跑团档案</h2>
-          <p>周报、接力赛、人物与训练故事，都在这里按时间慢慢积累。</p>
+          <h2 data-en="Archive">跑团档案</h2>
+          <p data-en="Browse weekly recaps, relay races, runner profiles and training stories.">周报、接力赛、人物与训练故事，都在这里按时间慢慢积累。</p>
         </header>
 
         <div class="archive-toolbar">
-          <div class="filters" role="group" aria-label="栏目筛选"></div>
-          <label class="search-box"><span class="sr-only">搜索内容</span><input id="search" type="search" placeholder="搜索标题或关键词" /></label>
+          <div class="filters" role="group" aria-label="栏目筛选" data-en-aria-label="Article categories"></div>
+          <label class="search-box"><span class="sr-only" data-en="Search articles">搜索内容</span><input id="search" type="search" placeholder="搜索标题或关键词" data-en-placeholder="Search titles or keywords" /></label>
         </div>
 
         <div class="archive-layout">
           <div class="archive-main">
             <p id="result-count" class="result-count" aria-live="polite"></p>
             <div id="content-list" class="content-list"></div>
-            <nav id="pager" class="pager" aria-label="文章翻页" hidden></nav>
-            <div id="empty-state" class="empty-state" hidden><strong>这个月份的内容还在整理</strong><span>可以先查看其他月份或全部内容。</span></div>
+            <nav id="pager" class="pager" aria-label="文章翻页" data-en-aria-label="Archive pagination" hidden></nav>
+            <div id="empty-state" class="empty-state" hidden><strong data-en="No articles to display">这个月份的内容还在整理</strong><span data-en="Try another month or browse all articles.">可以先查看其他月份或全部内容。</span></div>
           </div>
           <aside class="date-archive" aria-labelledby="date-title">
-            <div class="date-heading"><h3 id="date-title">按日期归档</h3><button id="clear-date" type="button" hidden>查看全部</button></div>
-            <p>周报每周一期，历史内容将按月补录。</p>
+            <div class="date-heading"><h3 id="date-title" data-en="Browse by date">按日期归档</h3><button id="clear-date" type="button" hidden data-en="View all dates">查看全部</button></div>
+            <p data-en="Weekly recaps appear once a week. Older posts are added by month.">周报每周一期，历史内容将按月补录。</p>
             <div id="date-list"></div>
           </aside>
         </div>
@@ -74,30 +78,30 @@
       <section class="relay-note" id="relay">
         <div>
           <p class="eyebrow">ANNUAL RELAY</p>
-          <h2>一年一棒，跑成传统</h2>
-          <p>年度接力赛拥有独立档案：历届回顾、成绩、照片，以及每一个共同完成它的人。</p>
+          <h2 data-en="Our annual relay tradition">一年一棒，跑成传统</h2>
+          <p data-en="Explore past editions, results, photos and stories from the people who made the relay happen.">年度接力赛拥有独立档案：历届回顾、成绩、照片，以及每一个共同完成它的人。</p>
         </div>
-        <button class="outline-link" type="button" data-filter-link="年度接力赛">查看接力赛档案 →</button>
+        <button class="outline-link" type="button" data-filter-link="年度接力赛" data-en="Browse relay articles →">查看接力赛档案 →</button>
       </section>
 
       <section class="about" id="about">
         <div class="about-copy">
           <div class="eyebrow">ABOUT YIQIPAO</div>
-          <h2>关于一起跑</h2>
-          <p>一起跑于 2004 年建立，以“健康、快乐、分享”为理念，主要约跑地点包含世纪公园、北滨江、顾村公园、大宁灵石公园。在世纪公园分支，老梅长期组织约跑和训练，大家也习惯称为“老梅约跑”。本站主要记录与分享“老梅约跑”的活动与故事。</p>
+          <h2 data-en="About Yiqipao">关于一起跑</h2>
+          <p data-en="Founded in 2004, Yiqipao is a running club built around health, happiness and sharing. We run at Century Park, North Bund Riverside, Gucun Park and Daning Lingshi Park. Lao Mei has long organised runs and training sessions at Century Park, and runners know the group as Run with Mei. This site shares its activities and stories.">一起跑于 2004 年建立，以“健康、快乐、分享”为理念，主要约跑地点包含世纪公园、北滨江、顾村公园、大宁灵石公园。在世纪公园分支，老梅长期组织约跑和训练，大家也习惯称为“老梅约跑”。本站主要记录与分享“老梅约跑”的活动与故事。</p>
           <div class="about-actions">
-            <a class="about-link" href="https://mp.weixin.qq.com/s?__biz=MzI1MDMxOTU5OQ%3D%3D&amp;mid=2247484607&amp;idx=1&amp;sn=75cf6f67c08081904edd92eb4dd93518" target="_blank" rel="noopener noreferrer">了解老梅与世纪公园约跑的故事 →</a>
+            <a class="about-link" href="https://mp.weixin.qq.com/s?__biz=MzI1MDMxOTU5OQ%3D%3D&amp;mid=2247484607&amp;idx=1&amp;sn=75cf6f67c08081904edd92eb4dd93518" target="_blank" rel="noopener noreferrer" data-en="Read about Lao Mei and the Century Park running group →">了解老梅与世纪公园约跑的故事 →</a>
           </div>
         </div>
-        <a class="documentary-card" href="https://www.bilibili.com/video/BV1GjxC6rEAj/" target="_blank" rel="noopener noreferrer" aria-label="在 Bilibili 观看《老梅约跑——“老梅”人物纪录片》">
+        <a class="documentary-card" href="https://www.bilibili.com/video/BV1GjxC6rEAj/" target="_blank" rel="noopener noreferrer" aria-label="在 Bilibili 观看《老梅约跑——“老梅”人物纪录片》" data-en-aria-label="Watch the Lao Mei documentary on Bilibili">
           <span class="documentary-cover">
-            <img src="assets/laomei-documentary-cover.png" alt="老梅人物纪录片画面" />
+            <img src="assets/laomei-documentary-cover.png" alt="老梅人物纪录片画面" data-en-alt="Still from the Lao Mei documentary" />
             <span class="play-button" aria-hidden="true">▶</span>
           </span>
           <span class="documentary-meta">
-            <span class="documentary-kicker">人物纪录片</span>
-            <strong>老梅约跑——“老梅”人物纪录片</strong>
-            <span class="documentary-cta">在 Bilibili 观看 →</span>
+            <span class="documentary-kicker" data-en="Documentary">人物纪录片</span>
+            <strong data-en="Run with Mei: A Documentary about Lao Mei">老梅约跑——“老梅”人物纪录片</strong>
+            <span class="documentary-cta" data-en="Watch on Bilibili →">在 Bilibili 观看 →</span>
           </span>
         </a>
       </section>
@@ -105,17 +109,17 @@
       <section class="contact" id="contact">
         <div class="contact-copy">
           <p class="eyebrow">CONTACT US</p>
-          <h2>联系我们</h2>
-          <strong>微信扫码关注公众号</strong>
+          <h2 data-en="Contact">联系我们</h2>
+          <strong data-en="Scan the QR code to follow us on WeChat">微信扫码关注公众号</strong>
         </div>
         <figure class="qr-card">
-          <img src="assets/wechat-qrcode.png" alt="一起跑公众号二维码" />
+          <img src="assets/wechat-qrcode.png" alt="一起跑公众号二维码" data-en-alt="QR code for Yiqipao on WeChat" />
         </figure>
       </section>
     </main>
 
-    <footer><img src="assets/logo-no-domain.png" alt="一起跑" /><p>健康 · 快乐 · 分享</p><small>内容持续整理中</small></footer>
+    <footer><img src="assets/logo-no-domain.png" alt="一起跑" data-en-alt="Yiqipao" /><p data-en="Health · Happiness · Sharing">健康 · 快乐 · 分享</p><small data-en="The archive is still growing">内容持续整理中</small></footer>
     <script src="articles-data.js"></script>
-    <script src="app-20261103-5.js?v=20261201-2"></script>
+    <script src="app-20261103-5.js?v=20261205-language"></script>
   </body>
 </html>

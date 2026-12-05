@@ -161,6 +161,27 @@ const items = sourceItems.map((item) => {
 });
 const categories = ["全部", "一起跑周报", "年度接力赛", "人物", "训练营", "其他"];
 const categoryLabels = { "一起跑周报": "周报" };
+
+const englishCategories = {
+  "全部": "All",
+  "一起跑周报": "Weekly Recaps",
+  "年度接力赛": "Annual Relay",
+  "人物": "Runner Profiles",
+  "训练营": "Training Camps",
+  "其他": "Other",
+};
+
+let language = "zh-CN";
+const translate = (chinese, english) => language === "en" ? english : chinese;
+const categoryLabel = (category) => translate(categoryLabels[category] || category, englishCategories[category] || category);
+
+function formatMonth(value, includeYear = false) {
+  const date = new Date(`${value}-01T00:00:00`);
+  const options = {month: includeYear ? "long" : "short"};
+  if (includeYear) options.year = "numeric";
+  return new Intl.DateTimeFormat(language, options).format(date);
+}
+
 const fallbackImages = {
   "一起跑周报": "assets/weekly.png",
   "年度接力赛": "assets/relay.png",
@@ -193,14 +214,14 @@ function escapeHtml(value) {
 }
 
 function formatDate(date) {
-  if (!date) return "日期待补";
-  return new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long", day: "numeric" })
+  if (!date) return translate("日期待补", "Date unknown");
+  return new Intl.DateTimeFormat(language, { year: "numeric", month: "long", day: "numeric" })
     .format(new Date(`${date}T00:00:00`));
 }
 
 function renderFilters() {
   filters.innerHTML = categories.map((category) => `
-    <button type="button" class="filter-button ${category === activeCategory ? "active" : ""}" data-category="${category}">${categoryLabels[category] || category}</button>
+    <button type="button" class="filter-button ${category === activeCategory ? "active" : ""}" data-category="${category}">${categoryLabel(category)}</button>
   `).join("");
 }
 
@@ -220,9 +241,11 @@ function renderItems() {
   currentPage = Math.min(currentPage, pageCount);
   const start = (currentPage - 1) * pageSize;
   const pageItems = results.slice(start, start + pageSize);
-  const dateLabel = activeDate === "unknown" ? "日期待补" : activeDate ? activeDate.replace("-", " 年 ") + " 月" : "全部内容";
+  const dateLabel = activeDate === "unknown" ? translate("日期待补", "Date unknown") : activeDate ? formatMonth(activeDate, true) : translate("全部内容", "All articles");
 
-  count.textContent = `${dateLabel} · 共 ${results.length} 篇${results.length ? ` · 第 ${currentPage}/${pageCount} 页` : ""}`;
+  const totalLabel = translate(`共 ${results.length} 篇`, `${results.length} ${results.length === 1 ? "article" : "articles"}`);
+  const pageLabel = translate(`第 ${currentPage}/${pageCount} 页`, `Page ${currentPage} of ${pageCount}`);
+  count.textContent = [dateLabel, totalLabel, ...(results.length ? [pageLabel] : [])].join(" · ");
   empty.hidden = results.length > 0;
 
   list.innerHTML = pageItems.map((item) => {
@@ -232,10 +255,10 @@ function renderItems() {
       <article class="content-card">
         <img src="${escapeHtml(image)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
         <div>
-          <div class="card-topline"><span class="pill">${escapeHtml(categoryLabels[item.category] || item.category)}</span><span>${formatDate(item.date)}</span></div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.summary)}</p>
-          <a class="card-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">阅读公众号原文 <span aria-hidden="true">→</span></a>
+          <div class="card-topline"><span class="pill">${escapeHtml(categoryLabel(item.category))}</span><span>${formatDate(item.date)}</span></div>
+          <h3 lang="zh-CN">${escapeHtml(item.title)}</h3>
+          <p lang="zh-CN">${escapeHtml(item.summary)}</p>
+          <a class="card-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${translate("阅读公众号原文", "Read on WeChat")} <span aria-hidden="true">→</span></a>
         </div>
       </article>`;
   }).join("");
@@ -249,9 +272,9 @@ function renderItems() {
 
   pager.hidden = results.length <= pageSize;
   pager.innerHTML = results.length > pageSize ? `
-    <button type="button" data-page="prev" ${currentPage === 1 ? "disabled" : ""}>上一页</button>
+    <button type="button" data-page="prev" ${currentPage === 1 ? "disabled" : ""}>${translate("上一页", "Previous")}</button>
     <span>${currentPage} / ${pageCount}</span>
-    <button type="button" data-page="next" ${currentPage === pageCount ? "disabled" : ""}>下一页</button>
+    <button type="button" data-page="next" ${currentPage === pageCount ? "disabled" : ""}>${translate("下一页", "Next")}</button>
   ` : "";
 }
 
@@ -279,14 +302,14 @@ function renderDates() {
         <div class="date-months">
           ${yearMonths.map(([value, total]) => `
             <button type="button" class="date-button ${activeDate === value ? "active" : ""}" data-date="${value}">
-              <span>${Number(value.slice(5))}月</span><small>${total}</small>
+              <span>${formatMonth(value)}</span><small>${total}</small>
             </button>
           `).join("")}
         </div>
       </div>`;
   }).join("") + (missingDates ? `
     <button type="button" class="date-button unknown-date ${activeDate === "unknown" ? "active" : ""}" data-date="unknown">
-      <span>日期待补</span><small>${missingDates}</small>
+      <span>${translate("日期待补", "Date unknown")}</span><small>${missingDates}</small>
     </button>
   ` : "");
   clearDate.hidden = !activeDate;
@@ -357,4 +380,44 @@ nav.addEventListener("click", () => {
   menuButton.setAttribute("aria-expanded", "false");
 });
 
-refresh();
+const textTranslations = Array.from(document.querySelectorAll("[data-en]"), (element) => ({
+  element, chinese: element.textContent, english: element.dataset.en,
+}));
+const attributeTranslations = ["aria-label", "alt", "placeholder"].flatMap((attribute) =>
+  Array.from(document.querySelectorAll(`[data-en-${attribute}]`), (element) => ({
+    element, attribute, chinese: element.getAttribute(attribute), english: element.getAttribute(`data-en-${attribute}`),
+  })),
+);
+const languageButtons = document.querySelectorAll("[data-language]");
+const chineseTitle = document.title;
+const description = document.querySelector('meta[name="description"]');
+const chineseDescription = description.content;
+
+function applyLanguage(nextLanguage) {
+  language = nextLanguage;
+  document.documentElement.lang = language;
+  document.title = translate(chineseTitle, "Yiqipao Running Club | Health · Happiness · Sharing");
+  description.content = translate(chineseDescription, "Yiqipao Running Club in Shanghai: weekly recaps, annual relays, runner profiles and training camps.");
+  textTranslations.forEach(({element, chinese, english}) => {
+    element.textContent = translate(chinese, english);
+  });
+  attributeTranslations.forEach(({element, attribute, chinese, english}) => {
+    element.setAttribute(attribute, translate(chinese, english));
+  });
+  languageButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  });
+  refresh();
+}
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    if (button.dataset.language === "en") url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    window.history.replaceState(null, "", url);
+    applyLanguage(button.dataset.language);
+  });
+});
+
+applyLanguage(new URL(window.location.href).searchParams.get("lang") === "en" ? "en" : "zh-CN");
