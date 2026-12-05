@@ -1,6 +1,16 @@
 const importedItems = Array.isArray(window.YIQIPAO_ARTICLES) ? window.YIQIPAO_ARTICLES : [];
 const supplementalItems = [
   {
+    "title": "【上马补给加油站】一起跑，不见不散！",
+    "category": "其他",
+    "date": "2026-12-04",
+    "image": "assets/shanghai-marathon-aid-station-2026.webp",
+    "summary": "一起跑在上海马拉松约 31.5 公里处为跑友补给、加油。",
+    "url": "https://mp.weixin.qq.com/s/Y2T2s0nkhgdCbpROzO0TrA",
+    "readCount": 0,
+    "likeCount": 0
+  },
+  {
     "title": "周报：11.23-11.29",
     "category": "一起跑周报",
     "date": "2026-12-01",
