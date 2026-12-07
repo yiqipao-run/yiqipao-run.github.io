@@ -1,6 +1,16 @@
 const importedItems = Array.isArray(window.YIQIPAO_ARTICLES) ? window.YIQIPAO_ARTICLES : [];
 const supplementalItems = [
   {
+    "title": "周报：11.30-12.6",
+    "category": "一起跑周报",
+    "date": "2026-12-07",
+    "image": "assets/weekly-2026-12-07.webp",
+    "summary": "上海马拉松、冬季训练营及第9届元旦滨江迎新跑报名消息。",
+    "url": "https://mp.weixin.qq.com/s/4Hz207AUoujz6MeXFrxwEQ",
+    "readCount": 0,
+    "likeCount": 0
+  },
+  {
     "title": "【上马补给加油站】一起跑，不见不散！",
     "category": "其他",
     "date": "2026-12-04",
