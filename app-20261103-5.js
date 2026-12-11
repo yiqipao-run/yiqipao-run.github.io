@@ -1,6 +1,16 @@
 const importedItems = Array.isArray(window.YIQIPAO_ARTICLES) ? window.YIQIPAO_ARTICLES : [];
 const supplementalItems = [
   {
+    "title": "上马三十而立，我们一起跑",
+    "category": "其他",
+    "date": "2026-12-11",
+    "image": "assets/shanghai-marathon-recap-2026.webp",
+    "summary": "上海马拉松三十周年，一起跑回顾从赛前筹备到赛道应援的点滴。",
+    "url": "https://mp.weixin.qq.com/s/zCH5hoDFHb5tF6wCTobN8w",
+    "readCount": 0,
+    "likeCount": 0
+  },
+  {
     "title": "周报：11.30-12.6",
     "category": "一起跑周报",
     "date": "2026-12-07",
