@@ -1,6 +1,16 @@
 const importedItems = Array.isArray(window.YIQIPAO_ARTICLES) ? window.YIQIPAO_ARTICLES : [];
 const supplementalItems = [
   {
+    "title": "周报：12.7-12.13",
+    "category": "一起跑周报",
+    "date": "2026-12-13",
+    "image": "assets/weekly-2026-12-13.webp",
+    "summary": "做人呢，最紧要be Positive",
+    "url": "https://mp.weixin.qq.com/s/EVd39w-NsECSZwirJU_4mA",
+    "readCount": 0,
+    "likeCount": 0
+  },
+  {
     "title": "上马三十而立，我们一起跑",
     "category": "其他",
     "date": "2026-12-11",
